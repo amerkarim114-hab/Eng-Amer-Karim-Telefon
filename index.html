@@ -135,7 +135,7 @@
     return {W:W,H:H,
       floorY:H*0.72,
       tableX:W*0.52, tableY:H*0.60, tableW:W*0.30, tableH:H*0.16,
-      dial:{x:W*0.52, y:H*0.505, r:Math.min(W*0.050,H*0.115)}};
+      dial:{x:W*0.52, y:H*0.560, r:Math.min(W*0.050,H*0.110)}};
   }
 
   function draw(){
@@ -228,7 +228,7 @@
     S.strokeStyle='rgba(30,16,6,.5)';S.lineWidth=1.4;S.stroke();
 
     /* ------- the telephone ------- */
-    var bodyW=tw*0.74, bodyH=H*0.090, bodyX=tx, bodyY=ty-H*0.010;
+    var bodyW=tw*0.74, bodyH=H*0.090, bodyX=tx, bodyY=ty-H*0.004;
     /* shadow on the table */
     S.fillStyle='rgba(0,0,0,.35)';
     S.beginPath();S.ellipse(bodyX,bodyY+H*0.006,bodyW*0.58,H*0.014,0,0,6.284);S.fill();
@@ -290,7 +290,7 @@
     S.stroke();
 
     /* handset resting on the cradle, drawn on top of the body */
-    var hx=bodyX, hy=bodyY-bodyH*1.02, hw=bodyW*0.92, hh=H*0.030;
+    var hx=bodyX, hy=bodyY-bodyH*1.28, hw=bodyW*0.92, hh=H*0.028;
     var hg=S.createLinearGradient(0,hy-hh,0,hy+hh);
     hg.addColorStop(0,'#54544c');hg.addColorStop(0.35,'#2f2f28');hg.addColorStop(1,'#12120f');
     S.fillStyle=hg;
@@ -330,9 +330,9 @@
     });
 
     /* spring back */
-    if(!dragging && dialAngle<0){
-      dialAngle += Math.min(12, -dialAngle*0.22);
-      if(dialAngle>-0.4) dialAngle=0;
+    if(!dragging && dialAngle>0){
+      dialAngle -= Math.min(12, dialAngle*0.22);
+      if(dialAngle<0.4) dialAngle=0;
     }
 
     requestAnimationFrame(draw);
@@ -384,7 +384,7 @@
     var d=p.a-startAng;
     while(d>180)d-=360; while(d<-180)d+=360;
     /* clockwise drag only, max 300 degrees */
-    dialAngle = Math.max(-300, Math.min(0, d));
+    dialAngle = Math.max(0, Math.min(300, d));
     ev.preventDefault();
   });
   function release(){
@@ -398,7 +398,7 @@
       digitSound();
       toast('رقم '+digit);
     }
-    dialAngle=Math.min(-1,dialAngle);
+    dialAngle=Math.max(1,dialAngle);
     updateCounts();
   }
   cv.addEventListener('pointerup',release);
