@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — تليفون | تليفون أرضي في طرقة البيت</title>
+<meta name="description" content="تليفون أرضي قديم في طرقة البيت بالليل: لف القرص بإيدك واطلب رقم. مشروع تفاعلي من Amer Karim.">
+<style>
+  :root{--ink:#f5efe3;--dim:#b8b1a2;--gold:#e7c47f;--line:#2a2f36}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#06080b;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+  header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(6,8,11,.85);backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;letter-spacing:.4px}
+  .brand small{display:block;font-weight:400;color:var(--dim);font-size:11px;letter-spacing:0}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:6px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+  nav button:hover{color:var(--ink);border-color:var(--line)}
+  nav button.on{background:var(--gold);color:#1b1608;font-weight:700}
+  main{max-width:1040px;margin:0 auto;padding:22px 18px 70px}
+  section{display:none;animation:fade .35s ease}
+  section.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(26px,5vw,40px);margin:8px 0 4px;letter-spacing:-.5px}
+  h2{font-size:clamp(19px,3.4vw,26px);margin:26px 0 8px}
+  p.lead{color:var(--dim);margin:0 0 16px;max-width:64ch}
+  .muted{color:var(--dim);font-size:14px}
+  .stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid #2a3038;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  #scene{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  #scene.dialing{cursor:grabbing}
+  .hud{position:absolute;inset-inline-start:12px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(6,8,11,.74);border:1px solid #333a43;padding:4px 10px;border-radius:999px}
+  .dialed{position:absolute;inset-inline-end:14px;bottom:10px;font-size:15px;letter-spacing:3px;background:rgba(6,8,11,.74);border:1px solid #333a43;padding:4px 12px;border-radius:999px;min-width:96px;text-align:center;direction:ltr}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  button.act{background:#1d232a;border:1px solid #39424c;color:var(--ink);padding:9px 15px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  button.act:hover{border-color:var(--gold);color:#fff}
+  button.act.primary{background:var(--gold);color:#1b1608;border-color:var(--gold);font-weight:700}
+  button.act:disabled{opacity:.45;cursor:not-allowed}
+  .list{list-style:none;padding:0;margin:12px 0 0}
+  .list li{border-bottom:1px solid var(--line);padding:9px 2px;display:flex;gap:12px;align-items:baseline}
+  .list .t{color:var(--dim);font-size:12px;min-width:58px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0f1317}
+  .card h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
+  .card p{margin:0;color:var(--dim);font-size:13.5px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:var(--dim);font-size:13px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:86vw;background:#efe6d6;color:#191d22;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1;transform:none}
+  @media (max-width:560px){header.top{padding:10px 12px}nav button{padding:5px 9px;font-size:12px}main{padding:16px 12px 60px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Eng Amer Karim<small>تليفون · طرقة البيت بالليل</small></div>
+  <nav>
+    <button data-go="s-phone" class="on">التليفون</button>
+    <button data-go="s-dial">القرص</button>
+    <button data-go="s-log">السجل</button>
+    <button data-go="s-about">عن الموقع</button>
+  </nav>
+</header>
+<main>
+  <section id="s-phone" class="on">
+    <h1>تليفون</h1>
+    <p class="lead">تليفون أرضي قديم على طرابيزة في طرقة البيت، ولمبة صغيرة فوقه. امسك قرص الأرقام ولفّه بإيدك لحد الرقم اللي عايزه وسيبه — القرص بيرجع بتزنبرك والرقم بيتسجل.</p>
+    <div class="stage">
+      <canvas id="scene" width="1040" height="520" aria-label="تليفون أرضي قديم في طرقة البيت"></canvas>
+      <div class="hud">
+        <span id="hudDigits">أرقام: 0</span>
+        <span id="hudState">الخط: مقفول</span>
+      </div>
+      <div class="dialed" id="dialedBox">—</div>
+    </div>
+    <div class="row">
+      <button class="act primary" id="btnRing">ارن</button>
+      <button class="act" id="btnHang">اقفل الخط</button>
+      <button class="act" id="btnSound">شغّل الصوت</button>
+    </div>
+    <p class="muted" id="hint">اسحب القرص في اتجاه عقارب الساعة لحد الفتحة اللي فيها الرقم، وسيبه. كل فتحة = ٣٠ درجة.</p>
+  </section>
+  <section id="s-dial">
+    <h1>القرص</h1>
+    <p class="lead">القرص مش زرار: بيلف بزاوية، وكل فتحة فيه على مسافة ٣٠ درجة من اللي جنبها. الرقم اللي بيتسجل هو اللي وقف عند صباع الوقوف.</p>
+    <div class="cards">
+      <div class="card"><h3>الزاوية</h3><p>لفة كاملة ٣٠٠ درجة للعشرة أرقام. الرقم = الزاوية ÷ ٣٠.</p></div>
+      <div class="card"><h3>الرجوع</h3><p>لما تسيب القرص بيرجع لوضعه بتزنبرك، وصوته بيتسجل مع الرقم.</p></div>
+      <div class="card"><h3>الأرقام</h3><p>العدّاد والرقم المكتوب والسجل كلهم من نفس قايمة الأرقام اللي اتلُفّت.</p></div>
+    </div>
+  </section>
+  <section id="s-log">
+    <h1>السجل</h1>
+    <p class="lead">كل رقم بيتسجل بالوقت والزاوية اللي اتلفّت. عدد السطور لازم يطابق عدد الأرقام.</p>
+    <p class="muted" id="logCount">سطور السجل: 0</p>
+    <ul class="list" id="logList"><li class="muted" id="logEmpty">لسه ما لفّيتش قرص.</li></ul>
+    <div class="row"><button class="act" id="btnWipe">امسح السجل</button></div>
+  </section>
+  <section id="s-about">
+    <h1>عن الموقع</h1>
+    <p class="lead">الموقع ده HTML و CSS و JavaScript بس، من غير مكتبات ومن غير صور. الطرقة والحيطة والطرابيزة والتليفون والنور كله مرسوم على canvas.</p>
+    <p class="muted">عمل: Eng Amer Karim.</p>
+    <div class="cards">
+      <div class="card"><h3>ليه تليفون؟</h3><p>لأن التليفون الأرضي كان بيرن وإنت مش موجود، ولما ترجع تلاقي حد ساب رقم ومش عارف مين.</p></div>
+      <div class="card"><h3>إزاي بيشتغل</h3><p>القرص بيتحسب من زاوية إيدك حوالين مركزه. لما تسيب، الزاوية بتتقسم على ٣٠ وتطلع الرقم، وبعدها القرص بيرجع بحركة زنبرك.</p></div>
+      <div class="card"><h3>الأرقام</h3><p>العدّاد والرقم المكتوب والسجل بيقروا من نفس القايمة.</p></div>
+    </div>
+    <footer>Eng Amer Karim — تليفون. اتعمل بإيد، من غير صور ولا قوالب.</footer>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var digits=[], log=[], dialAngle=0, dragging=false, startAng=0, soundOn=false, spring=0;
+  var AC=null, master=null, amb=null;
+  var cv=$('scene'), S=cv.getContext('2d'), t=0, motes=[];
+
+  function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._h);toast._h=setTimeout(function(){el.classList.remove('on');},1600);}
+  function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+
+  function resize(){
+    var w=cv.clientWidth||1040;
+    var h=Math.max(340,Math.min(560,Math.round(w*0.5)));
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px';
+    S.setTransform(dpr,0,0,dpr,0,0);
+    cv._w=w; cv._h=h;
+    motes=[];
+    for(var i=0;i<18;i++)motes.push({x:Math.random(),y:Math.random(),v:0.0004+Math.random()*0.001,a:0.04+Math.random()*0.12});
+  }
+
+  function geo(){
+    var W=cv._w,H=cv._h;
+    return {W:W,H:H,
+      floorY:H*0.72,
+      tableX:W*0.52, tableY:H*0.60, tableW:W*0.30, tableH:H*0.16,
+      dial:{x:W*0.52, y:H*0.545, r:Math.min(W*0.075,H*0.16)}};
+  }
+
+  function draw(){
+    var G=geo(), W=G.W, H=G.H; t+=0.016;
+
+    /* wallpaper wall */
+    var wall=S.createLinearGradient(0,0,0,G.floorY);
+    wall.addColorStop(0,'#3a3b32');wall.addColorStop(0.5,'#33342c');wall.addColorStop(1,'#26261f');
+    S.fillStyle=wall;S.fillRect(0,0,W,G.floorY);
+    /* wallpaper stripes */
+    for(var st=0; st*W*0.045<W; st++){
+      S.fillStyle=(st%2)?'rgba(255,240,200,.028)':'rgba(0,0,0,.05)';
+      S.fillRect(st*W*0.045,0,W*0.045,G.floorY);
+    }
+    /* picture rail + skirting */
+    S.fillStyle='rgba(238,226,200,.14)';S.fillRect(0,H*0.10,W,H*0.006);
+    S.fillStyle='#e6dcc6';S.fillRect(0,G.floorY-H*0.035,W,H*0.035);
+    S.strokeStyle='rgba(90,78,58,.5)';S.lineWidth=1;
+    S.beginPath();S.moveTo(0,G.floorY-H*0.035);S.lineTo(W,G.floorY-H*0.035);S.stroke();
+
+    /* lamp light from the left */
+    var lx=W*0.10, ly=H*0.05;
+    var lamp=S.createRadialGradient(lx,ly,8,lx,ly,H*1.15);
+    lamp.addColorStop(0,'rgba(255,228,172,.60)');
+    lamp.addColorStop(0.30,'rgba(255,220,160,.24)');
+    lamp.addColorStop(1,'rgba(255,220,160,0)');
+    S.fillStyle=lamp;S.fillRect(0,0,W,H);
+    /* the little wall lamp */
+    S.fillStyle='#20201b';
+    S.beginPath();S.moveTo(lx-14,ly);S.lineTo(lx+14,ly);S.lineTo(lx+9,ly+10);S.lineTo(lx-9,ly+10);S.closePath();S.fill();
+    var core=S.createRadialGradient(lx,ly+10,1,lx,ly+10,Math.max(24,H*0.08));
+    core.addColorStop(0,'rgba(255,246,214,.95)');core.addColorStop(1,'rgba(255,240,200,0)');
+    S.fillStyle=core;S.beginPath();S.arc(lx,ly+10,Math.max(24,H*0.08),0,6.284);S.fill();
+
+    /* wooden floor */
+    var fl=S.createLinearGradient(0,G.floorY,0,H);
+    fl.addColorStop(0,'#6b4a2c');fl.addColorStop(0.4,'#573a21');fl.addColorStop(1,'#33200f');
+    S.fillStyle=fl;S.fillRect(0,G.floorY,W,H-G.floorY);
+    /* floor boards */
+    S.strokeStyle='rgba(20,10,4,.45)';S.lineWidth=1;
+    for(var fb=0;fb<8;fb++){
+      var fy2=G.floorY+(H-G.floorY)*(fb/8);
+      S.beginPath();S.moveTo(0,fy2);S.lineTo(W,fy2);S.stroke();
+    }
+    for(var fv=0;fv<12;fv++){
+      var fx=W*(fv/12);
+      S.beginPath();S.moveTo(fx,G.floorY);S.lineTo(fx+W*0.01,H);S.stroke();
+    }
+    /* runner rug */
+    var rugY=G.floorY+H*0.075;
+    var rug=S.createLinearGradient(0,rugY-H*0.02,0,rugY+H*0.055);
+    rug.addColorStop(0,'#6d2f2f');rug.addColorStop(0.5,'#8c3b34');rug.addColorStop(1,'#542222');
+    S.fillStyle=rug;
+    S.beginPath();
+    S.moveTo(W*0.06,rugY);S.lineTo(W*0.94,rugY);
+    S.lineTo(W*0.97,rugY+H*0.055);S.lineTo(W*0.03,rugY+H*0.055);
+    S.closePath();S.fill();
+    S.strokeStyle='rgba(240,220,180,.35)';S.lineWidth=2;
+    S.stroke();
+    S.strokeStyle='rgba(240,220,180,.22)';S.lineWidth=1;
+    for(var rl=0;rl<5;rl++){
+      var ry=rugY+H*0.012+rl*H*0.008;
+      S.beginPath();S.moveTo(W*0.07,ry);S.lineTo(W*0.93,ry);S.stroke();
+    }
+
+    /* side table */
+    var tx=G.tableX, ty=G.tableY, tw=G.tableW, th=G.tableH;
+    /* shadow of the table on the floor */
+    S.fillStyle='rgba(0,0,0,.42)';
+    S.beginPath();S.ellipse(tx,ty+th+H*0.02,tw*0.62,H*0.022,0,0,6.284);S.fill();
+    /* legs */
+    var legW=Math.max(6,W*0.012);
+    [[-0.40],[-0.14],[0.14],[0.40]].forEach(function(o){
+      var lgx=tx+tw*o[0];
+      var lg2=S.createLinearGradient(lgx,ty,lgx+legW,ty);
+      lg2.addColorStop(0,'#5a3a20');lg2.addColorStop(0.5,'#7d5228');lg2.addColorStop(1,'#3a2411');
+      S.fillStyle=lg2;
+      S.fillRect(lgx-legW/2, ty, legW, th);
+    });
+    /* table top */
+    var top=S.createLinearGradient(0,ty-H*0.02,0,ty+H*0.022);
+    top.addColorStop(0,'#a9743f');top.addColorStop(0.4,'#8a5a2e');top.addColorStop(1,'#5b3a1c');
+    S.fillStyle=top;
+    S.beginPath();
+    S.moveTo(tx-tw*0.54,ty-H*0.008);
+    S.lineTo(tx+tw*0.54,ty-H*0.008);
+    S.lineTo(tx+tw*0.50,ty+H*0.022);
+    S.lineTo(tx-tw*0.50,ty+H*0.022);
+    S.closePath();S.fill();
+    S.strokeStyle='rgba(30,16,6,.5)';S.lineWidth=1.4;S.stroke();
+
+    /* ------- the telephone ------- */
+    var bodyW=tw*0.66, bodyH=H*0.075, bodyX=tx, bodyY=ty-H*0.012;
+    /* shadow on the table */
+    S.fillStyle='rgba(0,0,0,.35)';
+    S.beginPath();S.ellipse(bodyX,bodyY+H*0.006,bodyW*0.58,H*0.014,0,0,6.284);S.fill();
+    /* base */
+    var bg=S.createLinearGradient(0,bodyY-bodyH,0,bodyY+bodyH*0.4);
+    bg.addColorStop(0,'#3a3a36');bg.addColorStop(0.45,'#26261f');bg.addColorStop(1,'#14140f');
+    S.fillStyle=bg;
+    S.beginPath();
+    S.moveTo(bodyX-bodyW*0.52,bodyY+bodyH*0.30);
+    S.quadraticCurveTo(bodyX-bodyW*0.55,bodyY-bodyH*0.9,bodyX,bodyY-bodyH);
+    S.quadraticCurveTo(bodyX+bodyW*0.55,bodyY-bodyH*0.9,bodyX+bodyW*0.52,bodyY+bodyH*0.30);
+    S.closePath();S.fill();
+    S.strokeStyle='rgba(120,120,110,.35)';S.lineWidth=1.4;S.stroke();
+
+    /* handset on the cradle */
+    var hx=bodyX, hy=bodyY-bodyH*0.95, hw=bodyW*0.86, hh=H*0.028;
+    var hg=S.createLinearGradient(0,hy-hh,0,hy+hh);
+    hg.addColorStop(0,'#4a4a44');hg.addColorStop(0.4,'#2b2b25');hg.addColorStop(1,'#111110');
+    S.fillStyle=hg;
+    S.beginPath();
+    S.moveTo(hx-hw/2,hy-hh*0.2);
+    S.quadraticCurveTo(hx-hw/2,hy-hh*0.9,hx-hw*0.34,hy-hh*0.75);
+    S.lineTo(hx+hw*0.34,hy-hh*0.75);
+    S.quadraticCurveTo(hx+hw/2,hy-hh*0.9,hx+hw/2,hy-hh*0.2);
+    S.quadraticCurveTo(hx+hw/2,hy+hh*0.5,hx+hw*0.30,hy+hh*0.5);
+    S.lineTo(hx-hw*0.30,hy+hh*0.5);
+    S.quadraticCurveTo(hx-hw/2,hy+hh*0.5,hx-hw/2,hy-hh*0.2);
+    S.closePath();S.fill();
+    S.strokeStyle='rgba(150,150,140,.3)';S.lineWidth=1;S.stroke();
+
+    /* coiled cord from the base to the left */
+    S.strokeStyle='rgba(26,26,22,.9)';S.lineWidth=Math.max(2,W*0.0026);
+    S.beginPath();
+    var cx0=bodyX-bodyW*0.50, cy0=bodyY+bodyH*0.15;
+    S.moveTo(cx0,cy0);
+    for(var cq=0;cq<26;cq++){
+      var qx=cx0-W*0.004-cq*W*0.0055;
+      var qy=cy0+Math.sin(cq*1.5)*H*0.008+cq*H*0.0022;
+      S.lineTo(qx,qy);
+    }
+    S.stroke();
+
+    /* ------- the rotary dial ------- */
+    var d=G.dial;
+    /* dial plate */
+    var plate=S.createRadialGradient(d.x-d.r*0.3,d.y-d.r*0.3,d.r*0.2,d.x,d.y,d.r*1.18);
+    plate.addColorStop(0,'#cfc9b6');plate.addColorStop(0.6,'#a8a292');plate.addColorStop(1,'#6f6a5c');
+    S.fillStyle=plate;
+    S.beginPath();S.arc(d.x,d.y,d.r*1.18,0,6.284);S.fill();
+    S.strokeStyle='rgba(30,28,22,.6)';S.lineWidth=2;
+    S.beginPath();S.arc(d.x,d.y,d.r*1.18,0,6.284);S.stroke();
+
+    /* rotating disc with holes */
+    var rot=dialAngle*Math.PI/180;
+    var disc=S.createRadialGradient(d.x-d.r*0.4,d.y-d.r*0.4,d.r*0.1,d.x,d.y,d.r);
+    disc.addColorStop(0,'#e8e2cf');disc.addColorStop(0.7,'#bdb6a2');disc.addColorStop(1,'#8e8878');
+    S.fillStyle=disc;
+    S.beginPath();S.arc(d.x,d.y,d.r,0,6.284);S.fill();
+    S.strokeStyle='rgba(40,36,28,.5)';S.lineWidth=1.2;
+    S.beginPath();S.arc(d.x,d.y,d.r,0,6.284);S.stroke();
+
+    for(var k=0;k<10;k++){
+      var a=rot+(-40+k*30)*Math.PI/180;
+      var hx2=d.x+Math.cos(a)*d.r*0.66, hy2=d.y+Math.sin(a)*d.r*0.66;
+      S.fillStyle='#17170f';
+      S.beginPath();S.arc(hx2,hy2,d.r*0.15,0,6.284);S.fill();
+      /* digit printed under the hole */
+      S.save();
+      S.fillStyle='rgba(40,36,28,.85)';
+      S.font=Math.max(8,d.r*0.19)+'px "Segoe UI",Tahoma,sans-serif';
+      S.textAlign='center';S.textBaseline='middle';
+      S.fillText(String((k+1)%10), d.x+Math.cos(a)*d.r*0.95, d.y+Math.sin(a)*d.r*0.95);
+      S.restore();
+    }
+    /* centre cap */
+    var cap=S.createRadialGradient(d.x-d.r*0.2,d.y-d.r*0.2,d.r*0.05,d.x,d.y,d.r*0.42);
+    cap.addColorStop(0,'#efe9d6');cap.addColorStop(1,'#a8a292');
+    S.fillStyle=cap;S.beginPath();S.arc(d.x,d.y,d.r*0.42,0,6.284);S.fill();
+    S.strokeStyle='rgba(40,36,28,.5)';S.lineWidth=1;S.stroke();
+
+    /* finger stop */
+    var fsA=(-40)*Math.PI/180;
+    S.strokeStyle='#8d8878';S.lineWidth=Math.max(2.4,W*0.004);
+    S.beginPath();
+    S.moveTo(d.x+Math.cos(fsA)*d.r*0.92, d.y+Math.sin(fsA)*d.r*0.92);
+    S.lineTo(d.x+Math.cos(fsA)*d.r*1.16, d.y+Math.sin(fsA)*d.r*1.16);
+    S.stroke();
+
+    /* dust motes */
+    motes.forEach(function(m,k){
+      m.y-=m.v; m.x+=Math.sin(t*0.5+k)*0.0005;
+      if(m.y<-0.02){m.y=1;m.x=Math.random();}
+      S.beginPath();S.fillStyle='rgba(255,236,190,'+m.a.toFixed(3)+')';
+      S.arc(m.x*W,m.y*H,1.1,0,6.284);S.fill();
+    });
+
+    /* spring back */
+    if(!dragging && dialAngle<0){
+      dialAngle += Math.min(12, -dialAngle*0.22);
+      if(dialAngle>-0.4) dialAngle=0;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------- numbers ---------- */
+  function updateCounts(){
+    $('hudDigits').textContent='أرقام: '+digits.length;
+    $('logCount').textContent='سطور السجل: '+log.length;
+    $('dialedBox').textContent = digits.length ? digits.join('') : '—';
+    $('btnHang').disabled = digits.length===0;
+    $('btnRing').disabled = digits.length===0;
+  }
+  function addLog(txt){ log.push({at:clock(),txt:txt}); renderLog(); }
+  function renderLog(){
+    var ul=$('logList'); ul.innerHTML='';
+    if(!log.length){
+      var li=document.createElement('li');li.className='muted';li.textContent='لسه ما لفّيتش قرص.';ul.appendChild(li);
+    }else{
+      log.slice().reverse().forEach(function(e){
+        var li=document.createElement('li');
+        var a=document.createElement('span');a.className='t';a.textContent=e.at;
+        var b=document.createElement('span');b.textContent=e.txt;
+        li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+      });
+    }
+    updateCounts();
+  }
+
+  /* ---------- dial interaction ---------- */
+  function angOf(ev){
+    var G=geo();
+    var r=cv.getBoundingClientRect();
+    var x=(ev.clientX-r.left)*(cv._w/r.width), y=(ev.clientY-r.top)*(cv._h/r.height);
+    return {a:Math.atan2(y-G.dial.y, x-G.dial.x)*180/Math.PI,
+            d:Math.hypot(x-G.dial.x, y-G.dial.y), dial:G.dial};
+  }
+  cv.addEventListener('pointerdown',function(ev){
+    var p=angOf(ev);
+    if(p.d > p.dial.r*1.25) return;
+    dragging=true; startAng=p.a; dialAngle=0;
+    cv.classList.add('dialing');
+    try{cv.setPointerCapture(ev.pointerId);}catch(e){}
+    ev.preventDefault();
+  });
+  cv.addEventListener('pointermove',function(ev){
+    if(!dragging)return;
+    var p=angOf(ev);
+    var d=p.a-startAng;
+    while(d>180)d-=360; while(d<-180)d+=360;
+    /* clockwise drag only, max 300 degrees */
+    dialAngle = Math.max(-300, Math.min(0, d));
+    ev.preventDefault();
+  });
+  function release(){
+    if(!dragging)return;
+    dragging=false; cv.classList.remove('dialing');
+    var n=Math.round(Math.abs(dialAngle)/30);
+    if(n>=1){
+      var digit=n%10;
+      digits.push(String(digit));
+      addLog('رقم '+digit+' — لفّة '+Math.round(Math.abs(dialAngle))+'° ('+digits.length+')');
+      digitSound();
+      toast('رقم '+digit);
+    }
+    dialAngle=Math.min(-1,dialAngle);
+    updateCounts();
+  }
+  cv.addEventListener('pointerup',release);
+  cv.addEventListener('pointercancel',release);
+  cv.addEventListener('pointerleave',release);
+
+  /* ---------- sound ---------- */
+  function ensureAudio(){
+    if(AC)return true;
+    var C=window.AudioContext||window.webkitAudioContext; if(!C)return false;
+    AC=new C(); master=AC.createGain(); master.gain.value=0.4; master.connect(AC.destination); return true;
+  }
+  function digitSound(){
+    if(!soundOn||!ensureAudio())return;
+    var now=AC.currentTime;
+    var o=AC.createOscillator(),g=AC.createGain();
+    o.type='square';o.frequency.setValueAtTime(760,now);
+    o.frequency.setValueAtTime(520,now+0.06);
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(0.035,now+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+0.14);
+    o.connect(g);g.connect(master);o.start(now);o.stop(now+0.16);
+    /* the little ratchet ticks as it springs back */
+    for(var i=0;i<4;i++){
+      var tt=now+0.12+i*0.07;
+      var o2=AC.createOscillator(),g2=AC.createGain();
+      o2.type='square';o2.frequency.value=1500;
+      g2.gain.setValueAtTime(0.0001,tt);
+      g2.gain.exponentialRampToValueAtTime(0.02,tt+0.004);
+      g2.gain.exponentialRampToValueAtTime(0.0001,tt+0.03);
+      o2.connect(g2);g2.connect(master);o2.start(tt);o2.stop(tt+0.04);
+    }
+  }
+  function ringSound(){
+    if(!soundOn||!ensureAudio())return;
+    var now=AC.currentTime;
+    for(var i=0;i<2;i++){
+      var tt=now+i*0.9;
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,tt);
+      g.gain.exponentialRampToValueAtTime(0.09,tt+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,tt+0.7);
+      o.connect(g);g.connect(master);o.start(tt);o.stop(tt+0.75);
+    }
+  }
+  function startAmb(){
+    if(!soundOn||!ensureAudio()||amb)return;
+    var buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*0.2; }
+    var src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
+    var f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=300;
+    var g=AC.createGain(); g.gain.value=0;
+    g.gain.linearRampToValueAtTime(0.02,AC.currentTime+1.4);
+    src.connect(f);f.connect(g);g.connect(master);src.start();
+    amb={src:src};
+  }
+  function stopAmb(){ if(!amb)return; try{amb.src.stop();}catch(e){} amb=null; }
+
+  /* ---------- wiring ---------- */
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on');});
+      document.querySelectorAll('section').forEach(function(s){s.classList.remove('on');});
+      b.classList.add('on');
+      var el=$(b.getAttribute('data-go')); if(el)el.classList.add('on');
+    });
+  });
+  $('btnRing').addEventListener('click',function(){
+    if(!digits.length){toast('اطلب رقم الأول');return;}
+    $('hudState').textContent='الخط: بيرن على '+digits.join('');
+    ringSound();
+    toast('بيرن…');
+    setTimeout(function(){ $('hudState').textContent='الخط: مفتوح'; },1400);
+  });
+  $('btnHang').addEventListener('click',function(){
+    if(!digits.length)return;
+    digits=[]; dialAngle=0;
+    $('hudState').textContent='الخط: مقفول';
+    updateCounts(); toast('قفلت الخط');
+  });
+  $('btnWipe').addEventListener('click',function(){ log=[]; renderLog(); toast('السجل اتمسح'); });
+  $('btnSound').addEventListener('click',function(){
+    soundOn=!soundOn;
+    if(soundOn){ensureAudio();startAmb();this.textContent='اقفل الصوت';toast('الصوت شغّال');}
+    else{stopAmb();this.textContent='شغّل الصوت';toast('الصوت وقف');}
+  });
+
+  renderLog(); resize();
+  window.addEventListener('resize',resize);
+  draw();
+
+  window.__telefon={
+    state:function(){
+      var num=function(id){return +((($(id).textContent.match(/\d+/)||['0'])[0]));};
+      return {
+        digits:digits.length, number:digits.join(''), hudDigits:num('hudDigits'),
+        dialAngle:+dialAngle.toFixed(1),
+        logRows:$('logList').querySelectorAll('li').length,
+        logEntries:log.length, logCount:num('logCount'),
+        state:$('hudState').textContent
+      };
+    }
+  };
+})();
+
+</script>
+</body>
+</html>
