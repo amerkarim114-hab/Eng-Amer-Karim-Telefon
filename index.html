@@ -135,7 +135,7 @@
     return {W:W,H:H,
       floorY:H*0.72,
       tableX:W*0.52, tableY:H*0.60, tableW:W*0.30, tableH:H*0.16,
-      dial:{x:W*0.52, y:H*0.545, r:Math.min(W*0.075,H*0.16)}};
+      dial:{x:W*0.52, y:H*0.505, r:Math.min(W*0.050,H*0.115)}};
   }
 
   function draw(){
@@ -228,7 +228,7 @@
     S.strokeStyle='rgba(30,16,6,.5)';S.lineWidth=1.4;S.stroke();
 
     /* ------- the telephone ------- */
-    var bodyW=tw*0.66, bodyH=H*0.075, bodyX=tx, bodyY=ty-H*0.012;
+    var bodyW=tw*0.74, bodyH=H*0.090, bodyX=tx, bodyY=ty-H*0.010;
     /* shadow on the table */
     S.fillStyle='rgba(0,0,0,.35)';
     S.beginPath();S.ellipse(bodyX,bodyY+H*0.006,bodyW*0.58,H*0.014,0,0,6.284);S.fill();
@@ -242,34 +242,6 @@
     S.quadraticCurveTo(bodyX+bodyW*0.55,bodyY-bodyH*0.9,bodyX+bodyW*0.52,bodyY+bodyH*0.30);
     S.closePath();S.fill();
     S.strokeStyle='rgba(120,120,110,.35)';S.lineWidth=1.4;S.stroke();
-
-    /* handset on the cradle */
-    var hx=bodyX, hy=bodyY-bodyH*0.95, hw=bodyW*0.86, hh=H*0.028;
-    var hg=S.createLinearGradient(0,hy-hh,0,hy+hh);
-    hg.addColorStop(0,'#4a4a44');hg.addColorStop(0.4,'#2b2b25');hg.addColorStop(1,'#111110');
-    S.fillStyle=hg;
-    S.beginPath();
-    S.moveTo(hx-hw/2,hy-hh*0.2);
-    S.quadraticCurveTo(hx-hw/2,hy-hh*0.9,hx-hw*0.34,hy-hh*0.75);
-    S.lineTo(hx+hw*0.34,hy-hh*0.75);
-    S.quadraticCurveTo(hx+hw/2,hy-hh*0.9,hx+hw/2,hy-hh*0.2);
-    S.quadraticCurveTo(hx+hw/2,hy+hh*0.5,hx+hw*0.30,hy+hh*0.5);
-    S.lineTo(hx-hw*0.30,hy+hh*0.5);
-    S.quadraticCurveTo(hx-hw/2,hy+hh*0.5,hx-hw/2,hy-hh*0.2);
-    S.closePath();S.fill();
-    S.strokeStyle='rgba(150,150,140,.3)';S.lineWidth=1;S.stroke();
-
-    /* coiled cord from the base to the left */
-    S.strokeStyle='rgba(26,26,22,.9)';S.lineWidth=Math.max(2,W*0.0026);
-    S.beginPath();
-    var cx0=bodyX-bodyW*0.50, cy0=bodyY+bodyH*0.15;
-    S.moveTo(cx0,cy0);
-    for(var cq=0;cq<26;cq++){
-      var qx=cx0-W*0.004-cq*W*0.0055;
-      var qy=cy0+Math.sin(cq*1.5)*H*0.008+cq*H*0.0022;
-      S.lineTo(qx,qy);
-    }
-    S.stroke();
 
     /* ------- the rotary dial ------- */
     var d=G.dial;
@@ -315,6 +287,38 @@
     S.beginPath();
     S.moveTo(d.x+Math.cos(fsA)*d.r*0.92, d.y+Math.sin(fsA)*d.r*0.92);
     S.lineTo(d.x+Math.cos(fsA)*d.r*1.16, d.y+Math.sin(fsA)*d.r*1.16);
+    S.stroke();
+
+    /* handset resting on the cradle, drawn on top of the body */
+    var hx=bodyX, hy=bodyY-bodyH*1.02, hw=bodyW*0.92, hh=H*0.030;
+    var hg=S.createLinearGradient(0,hy-hh,0,hy+hh);
+    hg.addColorStop(0,'#54544c');hg.addColorStop(0.35,'#2f2f28');hg.addColorStop(1,'#12120f');
+    S.fillStyle=hg;
+    S.beginPath();
+    S.moveTo(hx-hw*0.5,hy+hh*0.10);
+    S.quadraticCurveTo(hx-hw*0.50,hy-hh*0.85,hx-hw*0.36,hy-hh*0.80);
+    S.lineTo(hx+hw*0.36,hy-hh*0.80);
+    S.quadraticCurveTo(hx+hw*0.50,hy-hh*0.85,hx+hw*0.5,hy+hh*0.10);
+    S.quadraticCurveTo(hx+hw*0.48,hy+hh*0.70,hx+hw*0.30,hy+hh*0.62);
+    S.lineTo(hx-hw*0.30,hy+hh*0.62);
+    S.quadraticCurveTo(hx-hw*0.48,hy+hh*0.70,hx-hw*0.5,hy+hh*0.10);
+    S.closePath();S.fill();
+    S.strokeStyle='rgba(160,160,150,.28)';S.lineWidth=1.2;S.stroke();
+    /* ear + mouth pieces */
+    S.fillStyle='#0e0e0b';
+    S.beginPath();S.ellipse(hx-hw*0.42,hy-hh*0.20,hw*0.075,hh*0.62,0,0,6.284);S.fill();
+    S.beginPath();S.ellipse(hx+hw*0.42,hy-hh*0.20,hw*0.075,hh*0.62,0,0,6.284);S.fill();
+
+    /* coiled cord hanging off the left side of the base */
+    S.strokeStyle='rgba(24,24,20,.92)';S.lineWidth=Math.max(2,W*0.0026);
+    S.beginPath();
+    var cx0=bodyX-bodyW*0.48, cy0=bodyY+bodyH*0.10;
+    S.moveTo(cx0,cy0);
+    for(var cq=0;cq<40;cq++){
+      var qx=cx0-W*0.002-cq*W*0.0042;
+      var qy=cy0+Math.sin(cq*1.35)*H*0.010 + cq*H*0.0016;
+      S.lineTo(qx,qy);
+    }
     S.stroke();
 
     /* dust motes */
